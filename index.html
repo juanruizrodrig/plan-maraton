@@ -48,8 +48,8 @@ Las casillas marcadas se guardan solo en este navegador. Si el plan cambia tras 
 <a href="https://github.com/juanruizrodrig/plan-maraton/blob/main/SEGUIMIENTO.md" style="color:var(--acc)">Seguimiento del proyecto</a></p>
 
 <script>
-const RACE = new Date(2027, 2, 7);   // domingo 7 mar 2027
-const WEEKS = 17;
+const RACE = new Date(2027, 2, 14);  // domingo 14 mar 2027
+const WEEKS = 18;
 const START = new Date(RACE); START.setDate(START.getDate() - (WEEKS * 7 - 1)); // lunes semana 1
 
 // Ritmo medio por zona (min/km) para estimar tiempos
@@ -96,6 +96,7 @@ const PLAN = [
  ['Específico','', E(7,6), I('3×3 km a umbral', 3,3,'km','T',3), E(11), MR(12), L(28,8)],
  ['Específico','Descarga', E(6,6), I('5×1 km a umbral', 5,1,'km','T',2), E(9), MR(6), L(22)],
  ['Específico','Primera de 30 km', E(7,6), I('4×2 km a umbral', 4,2,'km','T',3), E(11), I('2×5 km a RM', 2,5,'km','MP',3), L(30,6)],
+ ['Específico','Segunda de 30 km (semana añadida al pasar la carrera al 14 mar)', E(7,6), I('3×3 km a umbral', 3,3,'km','T',3), E(10), MR(10), L(30,8)],
  ['Específico','Semana pico', E(7,6), I('6×1 km a umbral', 6,1,'km','T',2), E(11), MR(10), L(32,5)],
  ['Tapering','', E(6,6), I('5×1 km a umbral', 5,1,'km','T',2), E(10), MR(8), L(24,6)],
  ['Tapering','', E(6,4), I('4×1 km a umbral', 4,1,'km','T',2), E(8), MR(6), L(16,4)],
@@ -145,7 +146,7 @@ PLAN.forEach((p, w) => {
 document.getElementById('weeks').innerHTML = html;
 
 const daysLeft = Math.ceil((RACE - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-document.getElementById('sub').textContent = daysLeft > 0 ? 'Faltan ' + daysLeft + ' días · domingo 7 mar 2027' : 'Carrera: 7 mar 2027';
+document.getElementById('sub').textContent = daysLeft > 0 ? 'Faltan ' + daysLeft + ' días · domingo 14 mar 2027' : 'Carrera: 14 mar 2027';
 const T = document.getElementById('today');
 if (todayS) T.innerHTML = '<div class="lbl">Hoy · ' + DN[(now.getDay() + 6) % 7] + ' ' + fmt(now) + ' · semana ' + (todayS.w + 1) + '</div><div class="t">' + todayS.s[0] + '</div>' +
   (todayS.s[3] ? '<div class="meta">' + meta(todayS.s) + '</div>' : '') + '<div class="d">' + (todayS.s[1] || 'Recupera bien.') + '</div>';

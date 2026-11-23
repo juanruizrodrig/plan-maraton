@@ -1,6 +1,6 @@
 # Seguimiento del proyecto: entrenador de maratón con Claude + Garmin
 
-**Objetivo:** Maratón de Badajoz (marzo 2027) en 3h30, con Claude como entrenador. Lee mis datos de Garmin a través de Intervals.icu y sube los entrenamientos a mi fenix 7.
+**Objetivo:** Maratón de Badajoz (domingo 14 mar 2027) en 3h30, con Claude como entrenador. Lee mis datos de Garmin a través de Intervals.icu y sube los entrenamientos a mi fenix 7.
 
 **Plan publicado:** [juanruizrodrig.github.io/plan-maraton](https://juanruizrodrig.github.io/plan-maraton/)
 
@@ -109,3 +109,5 @@ Reloj Garmin ⇄ Garmin Connect ⇄ Intervals.icu ⇄ Servidor MCP (Cloudflare) 
 | 20 nov 2026 | E7: el servidor añade la duración estimada al nombre de los entrenos («Tirada larga 16 km · ~93'»). Desplegado, con 7 tests, y comprobado en Garmin Connect |
 | 23 nov 2026 | Primera revisión semanal (semana 2: 40,3 km de ~47; tempo del jueves perdido por agenda). FC máx corregida a 192 y LTHR a 169: la tirada de 16,5 km a 5:14 queda en un 92 % en Z1–Z2 |
 | 23 nov 2026 | Alcance del entrenador: solo carrera, sin fuerza. Plan publicado sin sesiones de fuerza; rodajes y tiradas por FC (≤150 ppm). Semana 3 subida al fenix, con la tirada de 18 km y los últimos 3 km a RM |
+| 23 nov 2026 | Fecha oficial de la carrera: 14 mar 2027 (el plan estaba calculado para el 7 mar). El plan pasa de 17 a 18 semanas, sin mover las fechas ya entrenadas (semana 1 = 9 nov). Semana nueva: la 14, «Segunda de 30 km» (8–14 feb) |
+| 23 nov 2026 | Instrucciones del Proyecto trasladadas a Notion («Reglas Entrenador Running»). El Proyecto solo lleva un prompt mínimo que apunta a esa página |
