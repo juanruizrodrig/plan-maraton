@@ -43,7 +43,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
 <div class="bar"><span id="progbar" style="width:0"></span></div>
 <div id="weeks"></div>
 <p class="foot">Tiempos estimados con los ritmos medios de cada zona, calentamiento y recuperaciones incluidos.<br>
-Ritmos: suave 5:35–6:05 · ritmo maratón (RM) 4:55–5:00 · umbral 4:30–4:38 · VO2máx 4:08–4:15 /km.<br>
+Rodajes y tiradas por FC: Z1–Z2 (≤150 ppm; FC máx 192, umbral 169). Ritmos de calidad: ritmo maratón (RM) 4:55–5:00 · umbral 4:30–4:38 · VO2máx 4:08–4:15 /km.<br>
 Las casillas marcadas se guardan solo en este navegador. Si el plan cambia tras una revisión, se actualiza este archivo.<br>
 <a href="https://github.com/juanruizrodrig/plan-maraton/blob/main/SEGUIMIENTO.md" style="color:var(--acc)">Seguimiento del proyecto</a></p>
 
@@ -59,10 +59,10 @@ const DESC = { MP: '4:55–5:00', T: '4:30–4:38', I: '4:08–4:15', S: '3:35�
 
 // Cada sesión: [título, descripción, km, minutos]
 const E  = (k, st) => ['Rodaje suave ' + k + ' km' + (st ? ' + ' + st + ' rectas' : ''),
-  'Suave 5:35–6:05' + (st ? '. Al final ' + st + '×20" rápidas con 1\' trote' : ''),
+  'Suave por FC: Z1–Z2 (≤150 ppm)' + (st ? '. Al final ' + st + '×20" rápidas con 1\' trote' : ''),
   k + (st ? st * 0.25 : 0), k * PM.E + (st ? st * 80 / 60 : 0)];
 const L  = (k, mp = 0) => ['Tirada larga ' + k + ' km',
-  mp ? (k - mp) + ' km suave + últimos ' + mp + ' km a RM' : 'Todo suave 5:35–6:05. Practica geles si pasa de 90\'',
+  mp ? (k - mp) + ' km suave por FC (Z1–Z2, ≤150 ppm) + últimos ' + mp + ' km a RM 4:55–5:00' : 'Todo suave por FC: Z1–Z2 (≤150 ppm). Practica geles si pasa de 90\'',
   k, (k - mp) * PM.E + mp * PM.MP];
 // Series: r repeticiones de v (km o min) en zona z, con rec minutos de trote
 const I  = (t, r, v, u, z, rec) => {
@@ -80,14 +80,12 @@ const PR = (e, m) => ['Progresivo ' + (e + m) + ' km', e + ' km suave + ' + m + 
 const TEST = ['Test: media maratón a tope', '2 km suave + 21,1 km a tope (objetivo < 1:40) + 2 km trote', 25.1, 2 * PM.E + 100 + 2 * PM.R];
 const RACE_S = ['MARATÓN DE BADAJOZ', '42,2 km a 4:55–5:00. Sal conservador los 5 primeros km', 42.2, 210];
 const REST = ['Descanso', '', 0, 0];
-const GYM = ['Fuerza en gimnasio', 'Glúteo medio, sentadilla unipodal, puente, peso muerto rumano y gemelo', 0, 40];
-const MOB = ['Movilidad suave', 'Sin fuerza esta semana: estiramientos y movilidad de cadera', 0, 20];
 
 // [fase, nota, rodaje del lunes, calidad martes, rodaje miércoles, calidad jueves, tirada domingo]
 const PLAN = [
  ['Base','Adaptación', E(5,6), H(8,30), E(7), PR(5,2), L(14)],
  ['Base','', E(5,6), F(8), E(8), TP(15), L(16)],
- ['Base','', E(6,8), H(10,45), E(8), I('2×10\' a umbral', 2,10,'min','T',3), L(18)],
+ ['Base','Revisada 23 nov: últimos 3 km de la tirada a RM', E(6,8), H(10,45), E(8), I('2×10\' a umbral', 2,10,'min','T',3), L(18,3)],
  ['Base','Descarga', E(5,6), F(6), E(6), PR(4,2), L(14)],
  ['Construcción','', E(6,6), I('5×1 km a umbral', 5,1,'km','T',2), E(9), I('2×3 km a RM', 2,3,'km','MP',3), L(20)],
  ['Construcción','', E(6,6), I('6×1 km a umbral', 6,1,'km','T',2), E(9), I('2×4 km a RM', 2,4,'km','MP',3), L(22)],
@@ -117,11 +115,10 @@ let done = {};
 try { done = JSON.parse(localStorage.getItem('plan-done') || '{}'); } catch (e) {}
 const save = () => { try { localStorage.setItem('plan-done', JSON.stringify(done)); } catch (e) {} };
 
-// Semana: lun rodaje · mar calidad · mié rodaje + fuerza · jue calidad · vie fuerza · sáb descanso · dom tirada
+// Semana (solo carrera): lun rodaje · mar calidad · mié rodaje · jue calidad · vie y sáb sin carrera · dom tirada
 const sessions = w => {
-  const p = PLAN[w], light = w === 9 || w === 16;  // semana de test y de carrera: sin fuerza
-  const wed = light ? p[4] : [p[4][0] + ' + fuerza', p[4][1] + '. Después, 30\' de fuerza de glúteo y cadera', p[4][2], p[4][3] + 30];
-  return [p[2], p[3], wed, p[5], light ? MOB : GYM, REST, p[6]];
+  const p = PLAN[w];
+  return [p[2], p[3], p[4], p[5], REST, REST, p[6]];
 };
 const meta = s => (s[2] ? kmf(s[2]) + ' km · ' : '') + (s[3] ? '~' + hm(s[3]) : '');
 

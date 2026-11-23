@@ -4,7 +4,7 @@
 
 **Plan publicado:** [juanruizrodrig.github.io/plan-maraton](https://juanruizrodrig.github.io/plan-maraton/)
 
-**Última actualización:** 17 nov 2026
+**Última actualización:** 23 nov 2026
 
 ```
 Reloj Garmin ⇄ Garmin Connect ⇄ Intervals.icu ⇄ Servidor MCP (Cloudflare) ⇄ Claude (claude.ai)
@@ -25,8 +25,8 @@ Reloj Garmin ⇄ Garmin Connect ⇄ Intervals.icu ⇄ Servidor MCP (Cloudflare) 
 | Página del plan en el móvil | ✅ Publicada y en la pantalla de inicio |
 | App de Claude en el móvil | ✅ Instalada |
 | Recordatorio de la revisión del domingo | ✅ Evento el 22 nov a las 13:00 en Google Calendar |
-| Historial en Intervals.icu | ⏳ Compartido en Garmin el 17 nov. Revisado de nuevo ese día: solo 12 actividades, todas desde el 8 nov |
-| Zonas de FC | ⚠️ FC máxima mal configurada (170) |
+| Historial en Intervals.icu | ❌ Revisado el 23 nov: sigue sin llegar nada anterior al 8 nov (CTL = 0 el 9 nov). Seguir con E1 |
+| Zonas de FC | ✅ Corregidas el 23 nov: FC máx 192, LTHR 169 (perfil Run de Intervals.icu) |
 | Proyecto "Entrenador running" en claude.ai | ✅ Creado y configurado el 17 nov |
 
 ---
@@ -36,15 +36,17 @@ Reloj Garmin ⇄ Garmin Connect ⇄ Intervals.icu ⇄ Servidor MCP (Cloudflare) 
 ### Intervals.icu
 - [x] Activar la descarga de **wellness** (HRV, sueño, FC en reposo). Llega desde el 17 nov
 - [x] Compartir los **datos históricos** de Garmin con Intervals.icu (17 nov)
-- [ ] Comprobar que llega el historial anterior al 8 nov. Si no aparece en 24–48 h, seguir con E1
-- [ ] Settings → Sports → Run: corregir la **FC máxima** y revisar zonas
+- [x] Comprobar que llega el historial anterior al 8 nov → no ha llegado (23 nov). Seguir con E1
+- [x] Settings → Sports → Run: **FC máx 192 y LTHR 169** (23 nov). Zonas: Z1 ≤142 · Z2 143–150 · Z3 151–159 · Z4 160–168 · Z5 ≥169
+- [ ] Opcional: reprocesar los rodajes del 16–18 nov para que usen las zonas nuevas
 - [ ] Dormir con el fenix puesto para que mida el HRV nocturno
 
 ### claude.ai
 - [x] Crear el Proyecto **"Entrenador running"** y pegar las instrucciones (17 nov)
 - [x] Subir al conocimiento del Proyecto el plan (`index.html`) y el documento **Bitácora**
 - [x] Activar Garmin Coach en los chats del Proyecto y hacer el primer chat de prueba
-- [ ] Primera **revisión semanal**: domingo 22 nov, 13:00 (evento en Google Calendar)
+- [x] Primera **revisión semanal** (hecha el lunes 23 nov)
+- [ ] Actualizar las instrucciones del Proyecto: solo running, rodajes por FC, FC máx 192 / LTHR 169
 
 ### Móvil
 - [x] Instalar la app **Claude** (Anthropic) e iniciar sesión (17 nov)
@@ -105,3 +107,5 @@ Reloj Garmin ⇄ Garmin Connect ⇄ Intervals.icu ⇄ Servidor MCP (Cloudflare) 
 | 17 nov 2026 | Proyecto "Entrenador running" creado en claude.ai, con instrucciones, conocimiento (plan y Bitácora) y conector |
 | 17 nov 2026 | App de Claude instalada en el móvil y plan añadido a la pantalla de inicio |
 | 20 nov 2026 | E7: el servidor añade la duración estimada al nombre de los entrenos («Tirada larga 16 km · ~93'»). Desplegado, con 7 tests, y comprobado en Garmin Connect |
+| 23 nov 2026 | Primera revisión semanal (semana 2: 40,3 km de ~47; tempo del jueves perdido por agenda). FC máx corregida a 192 y LTHR a 169: la tirada de 16,5 km a 5:14 queda en un 92 % en Z1–Z2 |
+| 23 nov 2026 | Alcance del entrenador: solo carrera, sin fuerza. Plan publicado sin sesiones de fuerza; rodajes y tiradas por FC (≤150 ppm). Semana 3 subida al fenix, con la tirada de 18 km y los últimos 3 km a RM |
