@@ -4,7 +4,7 @@
 
 **Plan publicado:** [juanruizrodrig.github.io/plan-maraton](https://juanruizrodrig.github.io/plan-maraton/)
 
-**Última actualización:** 23 nov 2026
+**Última actualización:** 25 nov 2026
 
 ```
 Reloj Garmin ⇄ Garmin Connect ⇄ Intervals.icu ⇄ Servidor MCP (Cloudflare) ⇄ Claude (claude.ai)
@@ -111,3 +111,5 @@ Reloj Garmin ⇄ Garmin Connect ⇄ Intervals.icu ⇄ Servidor MCP (Cloudflare) 
 | 23 nov 2026 | Alcance del entrenador: solo carrera, sin fuerza. Plan publicado sin sesiones de fuerza; rodajes y tiradas por FC (≤150 ppm). Semana 3 subida al fenix, con la tirada de 18 km y los últimos 3 km a RM |
 | 23 nov 2026 | Fecha oficial de la carrera: 14 mar 2027 (el plan estaba calculado para el 7 mar). El plan pasa de 17 a 18 semanas, sin mover las fechas ya entrenadas (semana 1 = 9 nov). Semana nueva: la 14, «Segunda de 30 km» (8–14 feb) |
 | 23 nov 2026 | Instrucciones del Proyecto trasladadas a Notion («Reglas Entrenador Running»). El Proyecto solo lleva un prompt mínimo que apunta a esa página |
+| 25 nov 2026 | Nueva estructura semanal desde la semana 4: descanso miércoles y sábado (nunca dos descansos seguidos), rodaje el viernes. Reglas de Notion y plan publicado actualizados |
+| 25 nov 2026 | Semana 3 reajustada por el martes perdido (agenda): umbral el miércoles, rodaje el jueves, cuestas 10×45" el viernes. Mismos 53 km. Cambios aplicados en Intervals.icu → Garmin |
