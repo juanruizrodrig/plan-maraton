@@ -86,7 +86,7 @@ const PLAN = [
  ['Base','Adaptación', E(5,6), H(8,30), E(7), PR(5,2), L(14)],
  ['Base','', E(5,6), F(8), E(8), TP(15), L(16)],
  ['Base','Revisada 23 nov: últimos 3 km de la tirada a RM. Reajustada 25 nov: martes perdido por agenda; umbral el miércoles, rodaje el jueves y cuestas el viernes', E(6,8), H(10,45), E(8), I('2×10\' a umbral', 2,10,'min','T',3), L(18,3)],
- ['Base','Descarga (−25 %). Revisada 30 nov: subida al fenix; progresivo del jueves en llano para ver qué FC da el RM', E(5,6), F(6), E(6), PR(4,2), L(14)],
+ ['Base','Descarga (−25 %). Revisada 30 nov: subida al fenix; progresivo del jueves en llano para ver qué FC da el RM. Reajustada 4 dic: jueves perdido por agenda; progresivo el viernes y rodaje el sábado', E(5,6), F(6), E(6), PR(4,2), L(14)],
  ['Construcción','', E(6,6), I('5×1 km a umbral', 5,1,'km','T',2), E(9), I('2×3 km a RM', 2,3,'km','MP',3), L(20)],
  ['Construcción','', E(6,6), I('6×1 km a umbral', 6,1,'km','T',2), E(9), I('2×4 km a RM', 2,4,'km','MP',3), L(22)],
  ['Construcción','', E(7,8), I('5×3\' VO2máx', 5,3,'min','I',2), E(10), TP(25), L(24,5)],
@@ -120,10 +120,12 @@ const save = () => { try { localStorage.setItem('plan-done', JSON.stringify(done
 // lun rodaje · mar calidad · mié descanso · jue calidad · vie rodaje · sáb descanso · dom tirada
 // Nunca dos días de descanso seguidos. Semanas 1–2: estructura antigua (vie y sáb sin carrera).
 const MISSED = ['No realizado (agenda)', 'Cuenta como descanso. Las cuestas pasan al viernes', 0, 0];
+const MISSED4 = ['No realizado (agenda)', 'Cuenta como descanso. El progresivo pasa al viernes y el rodaje al sábado', 0, 0];
 const sessions = w => {
   const p = PLAN[w];
   if (w < 2) return [p[2], p[3], p[4], p[5], REST, REST, p[6]];
   if (w === 2) return [p[2], MISSED, p[5], p[4], p[3], REST, p[6]]; // semana 3 reajustada el 25 nov
+  if (w === 3) return [p[2], p[3], REST, MISSED4, p[5], p[4], p[6]]; // semana 4 reajustada el 4 dic
   return [p[2], p[3], REST, p[5], p[4], REST, p[6]];
 };
 const meta = s => (s[2] ? kmf(s[2]) + ' km · ' : '') + (s[3] ? '~' + hm(s[3]) : '');
